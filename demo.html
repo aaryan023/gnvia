@@ -1,0 +1,1484 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <title>gnvia — Standalone Trilingual AI Website Co-Pilot</title>
+    <meta content="web_standard" name="shell-type">
+    <link href="https://fonts.googleapis.com" rel="preconnect">
+    <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Plus+Jakarta+Sans:wght@600;700&amp;display=swap"
+        rel="stylesheet">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200"
+        rel="stylesheet">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet">
+    <style>
+        @layer base {
+
+            html,
+            body {
+                margin: 0;
+                padding: 0;
+                background-color: #ffffff;
+            }
+
+            body {
+                overscroll-behavior: none;
+            }
+
+            main>:first-child {
+                margin-top: 0 !important;
+            }
+
+            main>:last-child {
+                margin-bottom: 0 !important;
+            }
+        }
+
+        ::-webkit-scrollbar {
+            display: none;
+        }
+    </style>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script
+        id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { colors: { "on-secondary": "#ffffff", "secondary-fixed-dim": "#b7c4ff", "error-container": "#ffdad6", "surface-bright": "#f6f9ff", "on-tertiary": "#ffffff", "background": "#f6f9ff", "surface-container-lowest": "#ffffff", "on-primary-fixed-variant": "#003dab", "on-tertiary-container": "#ffd3cc", "primary-container": "#1a56db", "secondary-container": "#92a6ff", "surface": "#f6f9ff", "on-error": "#ffffff", "secondary-fixed": "#dde1ff", "surface-container": "#e6eff9", "surface-container-high": "#e0e9f4", "on-background": "#141d24", "inverse-surface": "#283139", "on-primary-container": "#d4dcff", "on-tertiary-fixed-variant": "#910807", "on-primary": "#ffffff", "tertiary": "#950c0a", "secondary": "#4359ac", "on-tertiary-fixed": "#410001", "on-surface": "#141d24", "tertiary-container": "#b82a20", "tertiary-fixed": "#ffdad5", "surface-container-low": "#ecf5ff", "outline": "#737686", "tertiary-fixed-dim": "#ffb4a9", "surface-dim": "#d2dbe5", "surface-variant": "#dae3ee", "on-primary-fixed": "#00174d", "surface-tint": "#1353d8", "inverse-primary": "#b5c4ff", "on-surface-variant": "#434654", "on-error-container": "#93000a", "on-secondary-fixed-variant": "#294093", "surface-container-highest": "#dae3ee", "primary-fixed": "#dbe1ff", "outline-variant": "#c3c5d7", "primary": "#003fb1", "error": "#ba1a1a", "on-secondary-container": "#20388b", "primary-fixed-dim": "#b5c4ff", "on-secondary-fixed": "#001453", "inverse-on-surface": "#e9f2fc" }, borderRadius: { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" }, spacing: { "space-xl": "2.5rem", "space-sm": "0.5rem", "space-xs": "0.25rem", "gutter": "1.5rem", "space-md": "1rem", "space-lg": "1.5rem", "margin": "2rem" }, fontFamily: { "display-lg-mobile": ["Plus Jakarta Sans"], "display-lg": ["Plus Jakarta Sans"], "headline-lg": ["Plus Jakarta Sans"], "headline-sm": ["Plus Jakarta Sans"], "label-md": ["Inter"], "body-lg": ["Inter"], "body-md": ["Inter"], "label-lg": ["Inter"], "headline-md": ["Plus Jakarta Sans"], "body-sm": ["Inter"], "title-md": ["Inter"], "label-sm": ["Inter"] }, fontSize: { "display-lg-mobile": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700" }], "display-lg": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.025em", "fontWeight": "700" }], "headline-lg": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "600" }], "headline-sm": ["20px", { "lineHeight": "28px", "letterSpacing": "-0.01em", "fontWeight": "600" }], "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.01em", "fontWeight": "500" }], "body-lg": ["16px", { "lineHeight": "24px", "letterSpacing": "0em", "fontWeight": "400" }], "body-md": ["14px", { "lineHeight": "20px", "letterSpacing": "0em", "fontWeight": "400" }], "label-lg": ["14px", { "lineHeight": "20px", "letterSpacing": "0em", "fontWeight": "500" }], "headline-md": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.015em", "fontWeight": "600" }], "body-sm": ["13px", { "lineHeight": "18px", "letterSpacing": "0em", "fontWeight": "400" }], "title-md": ["16px", { "lineHeight": "24px", "letterSpacing": "-0.01em", "fontWeight": "600" }], "label-sm": ["11px", { "lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "600" }] } } } };</script>
+</head>
+
+<body class="bg-white text-on-surface antialiased">
+    <header
+        class="fixed top-0 left-0 right-0 w-full z-50 bg-white/90 backdrop-blur-md border-b border-slate-200/70 shadow-[0_1px_8px_rgba(44,53,61,0.04)]">
+        <div class="max-w-7xl mx-auto px-6 lg:px-12 flex items-center justify-between h-14">
+            <a class="flex items-center gap-3 group" data-path="product" data-view-target="home" href="#home">
+                <div class="flex items-center gap-2.5">
+                    <img src="./src/assets/gnvia-logo.png" alt="gnvia logo" class="h-6 w-auto object-contain">
+                    <span
+                        class="font-headline-sm text-headline-sm font-semibold tracking-tight text-on-surface">gnvia</span>
+                </div>
+            </a>
+            <nav class="hidden md:flex items-center gap-8">
+                <a aria-current="page" id="nav-home"
+                    class="font-label-lg text-label-lg text-primary font-semibold transition-colors" data-path="product"
+                    data-view-target="home" href="#home">Home</a>
+                <a id="nav-demo"
+                    class="font-label-lg text-label-lg text-on-surface-variant hover:text-on-surface transition-colors"
+                    data-path="demo" href="#how-it-works"
+                    onclick="if(window.Gnvia){event.preventDefault();window.Gnvia.open();}">Demo</a>
+                <a id="nav-pricing"
+                    class="font-label-lg text-label-lg text-on-surface-variant hover:text-on-surface transition-colors"
+                    data-path="pricing" data-view-target="pricing" href="#pricing">Pricing</a>
+            </nav>
+            <div class="flex items-center gap-5">
+                <a class="font-label-lg text-label-lg font-medium text-on-surface hover:text-primary-container transition-colors duration-200"
+                    data-path="sign-in" data-view-target="pricing" href="#pricing">Sign in</a>
+                <a class="inline-flex items-center justify-center font-label-lg text-label-lg font-semibold hover:text-primary-container hover:bg-slate-50 px-4 py-1.5 rounded-full border border-slate-200/80 transition-all duration-200 text-primary-container"
+                    data-path="get-started" data-view-target="pricing" href="#pricing">Get Started</a>
+            </div>
+        </div>
+    </header>
+    <main class="w-full bg-white pt-14">
+        <div id="view-home">
+            <div class="flex flex-col w-full">
+                <section class="w-full bg-white pt-space-xl pb-space-xl lg:pt-24 lg:pb-28">
+                    <div class="max-w-7xl mx-auto px-margin flex flex-col items-center text-center">
+                        <h1 class="font-display-lg text-display-lg text-on-surface max-w-3xl mb-space-md">
+                            Guide every visitor, effortlessly.
+                        </h1>
+                        <p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl mb-space-xl">
+                            Add one line of code. gnvia understands what your users want and softly highlights the exact
+                            button they need to click.
+                        </p>
+                        <div class="flex flex-wrap items-center justify-center gap-space-md mb-space-xl lg:mb-16">
+                            <a class="px-space-xl py-3.5 rounded-full font-label-lg text-label-lg hover:text-on-primary transition-all bg-primary-container text-on-primary hover:bg-primary"
+                                data-path="get-started" href="#pricing" data-view-target="pricing">
+                                Start 14-Day Free Trial
+                            </a>
+                            <a class="px-space-xl py-3.5 rounded-full bg-white text-on-surface font-label-lg text-label-lg hover:bg-surface-container-low transition-all border border-primary-container"
+                                data-path="demo" href="#how-it-works"
+                                onclick="if(window.Gnvia){event.preventDefault();window.Gnvia.open();}">
+                                See Live Demo
+                            </a>
+                        </div>
+                        <div
+                            class="w-full max-w-5xl rounded-[20px] bg-white p-space-sm md:p-space-md relative overflow-hidden">
+                            <div
+                                class="flex items-center justify-between px-space-md py-space-sm rounded-t-xl mb-space-md">
+                                <div class="flex items-center gap-1.5">
+                                    <span class="w-2.5 h-2.5 rounded-full bg-outline-variant/60"></span>
+                                    <span class="w-2.5 h-2.5 rounded-full bg-outline-variant/60"></span>
+                                    <span class="w-2.5 h-2.5 rounded-full bg-outline-variant/60"></span>
+                                </div>
+                                <div
+                                    class="px-space-xl py-1 rounded-full bg-white text-on-surface-variant font-label-sm text-label-sm">
+                                    app.acme-saas.com/dashboard
+                                </div>
+                                <div class="w-10"></div>
+                            </div>
+                            <div
+                                class="bg-white p-space-lg md:p-space-xl rounded-b-xl relative min-h-[340px] flex flex-col justify-between text-left">
+                                <div
+                                    class="flex flex-col md:flex-row md:items-center justify-between gap-space-md mb-space-xl">
+                                    <div>
+                                        <div class="font-label-sm text-label-sm text-on-surface-variant uppercase mb-1">
+                                            Workspace Overview</div>
+                                        <div class="font-headline-md text-headline-md text-on-surface">Q3 Revenue &amp;
+                                            Onboarding</div>
+                                    </div>
+                                    <div class="relative inline-block self-start md:self-auto">
+                                        <button
+                                            class="px-space-lg py-2.5 rounded-full font-label-lg text-label-lg border border-primary-container text-primary-container hover:bg-surface-container transition-all"
+                                            type="button">+ Create New Campaign</button>
+                                    </div>
+                                </div>
+                                <div class="grid grid-cols-1 md:grid-cols-3 gap-space-md mb-space-xl">
+                                    <div class="p-space-lg rounded-[20px]">
+                                        <div class="font-label-md text-label-md text-on-surface-variant mb-1">Active
+                                            Users
+                                        </div>
+                                        <div class="font-headline-lg text-headline-lg text-on-surface">14,280</div>
+                                    </div>
+                                    <div class="p-space-lg rounded-[20px]">
+                                        <div class="font-label-md text-label-md text-on-surface-variant mb-1">Completion
+                                            Rate</div>
+                                        <div class="font-headline-lg text-headline-lg text-on-surface">94.2%</div>
+                                    </div>
+                                    <div class="p-space-lg rounded-[20px]">
+                                        <div class="font-label-md text-label-md text-on-surface-variant mb-1">Support
+                                            Tickets</div>
+                                        <div class="font-headline-lg text-headline-lg text-on-surface">-62%</div>
+                                    </div>
+                                </div>
+                                <div class="self-end mt-space-md">
+                                    <div
+                                        class="inline-flex items-center gap-space-sm bg-white px-space-md py-2.5 rounded-full">
+                                        <img alt="gnvia icon" class="w-4 h-4 object-contain"
+                                            src="./src/assets/gnvia-logo.png">
+                                        <span class="font-body-sm text-body-sm text-on-surface-variant">Ask gnvia: “How
+                                            do I
+                                            launch a campaign?”</span>
+                                        <span class="w-7 h-7 rounded-full flex items-center justify-center text-white"
+                                            style="background-color: rgb(249, 115, 22);"><span
+                                                class="material-symbols-outlined text-[16px]">arrow_upward</span></span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+                <section class="w-full bg-white py-space-xl lg:py-24 border-t border-outline-variant/30"
+                    id="how-it-works">
+                    <div class="max-w-7xl mx-auto px-margin">
+                        <div class="text-center max-w-2xl mx-auto mb-space-xl lg:mb-16">
+                            <div
+                                class="inline-block font-label-md text-label-md text-primary-container bg-secondary-fixed/40 px-space-md py-1 rounded-full uppercase tracking-wider mb-space-sm font-semibold">
+                                Simple Integration</div>
+                            <h2 class="font-headline-lg text-headline-lg text-on-surface tracking-tight mb-space-xs">
+                                Live on your website in under 60 seconds.
+                            </h2>
+                            <p class="font-body-md text-body-md text-on-surface-variant">
+                                Deploy zero-config autonomous visitor guidance without touching your product backend.
+                            </p>
+                        </div>
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter mb-space-xl">
+                            <!-- Step 1 -->
+                            <div
+                                class="rounded-[20px] p-space-xl border border-outline-variant/30 flex flex-col justify-between">
+                                <div>
+                                    <div
+                                        class="w-12 h-12 rounded-2xl bg-secondary-fixed/60 flex items-center justify-center mb-space-lg text-primary-container">
+                                        <span class="material-symbols-outlined text-[24px]">code</span>
+                                    </div>
+                                    <div
+                                        class="font-label-md text-label-md text-primary-container uppercase font-semibold mb-space-xs">
+                                        Step 01 • Zero Build Step</div>
+                                    <h3 class="font-headline-sm text-headline-sm text-on-surface mb-space-sm">Drop
+                                        1-Line
+                                        Script</h3>
+                                    <p class="font-body-md text-body-md text-on-surface-variant mb-space-md">
+                                        Add a single standalone script tag to your page or Google Tag Manager. Zero API
+                                        keys,
+                                        no NPM packages, zero build dependencies.
+                                    </p>
+                                </div>
+                                <div class="p-space-md rounded-xl text-left overflow-x-auto">
+                                    <code
+                                        class="font-label-sm text-label-sm text-primary block leading-relaxed select-all">
+            &lt;script src="https://cdn.gnvia.io/dist/gnvia.js" data-gnvia-key="gnv_live_94f8a2" async&gt;&lt;/script&gt;
+          </code>
+                                </div>
+                            </div>
+                            <!-- Step 2 -->
+                            <div
+                                class="rounded-[20px] p-space-xl border border-outline-variant/30 flex flex-col justify-between">
+                                <div>
+                                    <div
+                                        class="w-12 h-12 rounded-2xl bg-secondary-fixed/60 flex items-center justify-center mb-space-lg text-primary-container">
+                                        <span class="material-symbols-outlined text-[24px]">hub</span>
+                                    </div>
+                                    <div
+                                        class="font-label-md text-label-md text-primary-container uppercase font-semibold mb-space-xs">
+                                        Step 02 • Continuous Graph</div>
+                                    <h3 class="font-headline-sm text-headline-sm text-on-surface mb-space-sm">AI Scans
+                                        Dynamic DOM</h3>
+                                    <p class="font-body-md text-body-md text-on-surface-variant mb-space-md">
+                                        gnvia autonomously parses your interactive buttons, forms, and headings inside
+                                        an
+                                        isolated Shadow DOM that never clashes with your CSS.
+                                    </p>
+                                </div>
+                                <div class="p-space-sm rounded-xl space-y-1.5">
+                                    <div
+                                        class="flex items-center justify-center p-space-sm mb-space-xs bg-white rounded-xl border border-outline-variant/30">
+                                        <img src="./src/assets/gnvia-logo.png" alt="gnvia autonomous engine"
+                                            class="w-12 h-12 object-contain">
+                                    </div>
+                                    <div class="space-y-1.5">
+                                        <div
+                                            class="flex items-center justify-between px-space-sm py-1 bg-white rounded-lg text-on-surface font-label-sm text-label-sm">
+                                            <span class="font-medium truncate">button#checkout-cta</span><span
+                                                class="px-1.5 py-0.5 rounded bg-secondary-fixed/50 text-primary-container text-[11px] font-semibold">Indexed</span>
+                                        </div>
+                                        <div
+                                            class="flex items-center justify-between px-space-sm py-1 bg-white rounded-lg text-on-surface font-label-sm text-label-sm">
+                                            <span class="font-medium truncate">form.billing-address-field</span><span
+                                                class="px-1.5 py-0.5 rounded bg-secondary-fixed/50 text-primary-container text-[11px] font-semibold">Mapped</span>
+                                        </div>
+                                        <div
+                                            class="flex items-center justify-between px-space-sm py-1 bg-white rounded-lg text-on-surface font-label-sm text-label-sm">
+                                            <span class="font-medium truncate">nav[role="navigation"]</span><span
+                                                class="px-1.5 py-0.5 rounded bg-secondary-fixed/50 text-primary-container text-[11px] font-semibold">Active</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- Step 3 -->
+                            <div
+                                class="rounded-[20px] p-space-xl border border-outline-variant/30 flex flex-col justify-between">
+                                <div>
+                                    <div
+                                        class="w-12 h-12 rounded-2xl bg-secondary-fixed/60 flex items-center justify-center mb-space-lg text-primary-container">
+                                        <span class="material-symbols-outlined text-[24px]">ads_click</span>
+                                    </div>
+                                    <div
+                                        class="font-label-md text-label-md text-primary-container uppercase font-semibold mb-space-xs">
+                                        Step 03 • Calibrated Spotlight</div>
+                                    <h3 class="font-headline-sm text-headline-sm text-on-surface mb-space-sm">
+                                        Interactive
+                                        Guidance Live</h3>
+                                    <p class="font-body-md text-body-md text-on-surface-variant mb-space-md">
+                                        Visitors ask in English, हिंदी, or Hinglish. gnvia smoothly scrolls and
+                                        spotlights
+                                        the exact button with a step-by-step walkthrough.
+                                    </p>
+                                </div>
+                                <div class="p-space-md rounded-xl space-y-2 bg-white">
+                                    <div
+                                        class="flex items-center gap-1.5 text-primary-container font-label-sm text-label-sm">
+                                        <span class="material-symbols-outlined text-[16px]">search</span>
+                                        <span>“Where do I export invoice?”</span>
+                                    </div>
+                                    <div
+                                        class="bg-white p-space-sm rounded-lg border border-primary-container flex items-center justify-between">
+                                        <div class="flex items-center gap-1.5">
+                                            <span
+                                                class="w-2 h-2 rounded-full bg-primary-container animate-pulse"></span>
+                                            <span
+                                                class="font-label-sm text-label-sm text-on-surface font-medium">Highlighting
+                                                Billing &gt; Invoices</span>
+                                        </div>
+                                        <span
+                                            class="material-symbols-outlined text-primary-container text-[16px]">arrow_forward</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Universal Framework Badges Strip -->
+                        <div
+                            class="pt-space-lg border-t border-outline-variant/30 flex flex-col md:flex-row items-center justify-between gap-space-md text-on-surface-variant">
+                            <span class="font-label-md text-label-md tracking-wider uppercase font-semibold">Compatible
+                                with
+                                any front-end stack</span>
+                            <div class="flex flex-wrap items-center gap-space-md">
+                                <span
+                                    class="px-space-md py-1 rounded-full bg-secondary-fixed/40 text-on-surface font-label-md text-label-md font-medium">React
+                                    &amp; Next.js</span>
+                                <span
+                                    class="px-space-md py-1 rounded-full bg-secondary-fixed/40 text-on-surface font-label-md text-label-md font-medium">Webflow</span>
+                                <span
+                                    class="px-space-md py-1 rounded-full bg-secondary-fixed/40 text-on-surface font-label-md text-label-md font-medium">Shopify</span>
+                                <span
+                                    class="px-space-md py-1 rounded-full bg-secondary-fixed/40 text-on-surface font-label-md text-label-md font-medium">WordPress</span>
+                                <span
+                                    class="px-space-md py-1 rounded-full bg-secondary-fixed/40 text-on-surface font-label-md text-label-md font-medium">Vue.js</span>
+                                <span
+                                    class="px-space-md py-1 rounded-full bg-secondary-fixed/40 text-on-surface font-label-md text-label-md font-medium">Angular</span>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+                <section class="w-full bg-white py-space-xl lg:py-24 border-t border-outline-variant/30">
+                    <div class="max-w-7xl mx-auto px-margin">
+                        <div class="text-center max-w-2xl mx-auto mb-space-xl lg:mb-16">
+                            <div
+                                class="font-label-md text-label-md text-primary-container uppercase tracking-widest mb-space-sm font-semibold">
+                                UNIVERSAL COMPATIBILITY</div>
+                            <h2 class="font-headline-lg text-headline-lg text-on-surface tracking-tight mb-space-xs">
+                                Plug
+                                into your current stack without refactoring</h2>
+                            <p class="font-body-md text-body-md text-on-surface-variant">From bespoke Single Page Apps
+                                to
+                                headless CMS stores, gnvia mounts without bundle bloat.</p>
+                        </div>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-space-md">
+                            <div
+                                class="bg-white rounded-[20px] p-space-xl border border-outline-variant/30 shadow-sm flex flex-col items-center text-center">
+                                <div
+                                    class="w-12 h-12 rounded-full bg-surface-container-low flex items-center justify-center mb-space-md text-primary-container">
+                                    <span class="material-symbols-outlined text-[24px]">terminal</span>
+                                </div>
+                                <h3 class="font-title-md text-title-md text-on-surface mb-1">React &amp; Next.js</h3>
+                                <p class="font-body-sm text-body-sm text-on-surface-variant">SSR &amp; Client Component
+                                </p>
+                            </div>
+                            <div
+                                class="bg-white rounded-[20px] p-space-xl border border-outline-variant/30 shadow-sm flex flex-col items-center text-center">
+                                <div
+                                    class="w-12 h-12 rounded-full bg-surface-container-low flex items-center justify-center mb-space-md text-primary-container">
+                                    <span class="material-symbols-outlined text-[24px]">view_quilt</span>
+                                </div>
+                                <h3 class="font-title-md text-title-md text-on-surface mb-1">Webflow</h3>
+                                <p class="font-body-sm text-body-sm text-on-surface-variant">Custom Head Code</p>
+                            </div>
+                            <div
+                                class="bg-white rounded-[20px] p-space-xl border border-outline-variant/30 shadow-sm flex flex-col items-center text-center">
+                                <div
+                                    class="w-12 h-12 rounded-full bg-surface-container-low flex items-center justify-center mb-space-md text-primary-container">
+                                    <span class="material-symbols-outlined text-[24px]">shopping_bag</span>
+                                </div>
+                                <h3 class="font-title-md text-title-md text-on-surface mb-1">Shopify &amp; Headless</h3>
+                                <p class="font-body-sm text-body-sm text-on-surface-variant">Liquid Theme injection</p>
+                            </div>
+                            <div
+                                class="bg-white rounded-[20px] p-space-xl border border-outline-variant/30 shadow-sm flex flex-col items-center text-center">
+                                <div
+                                    class="w-12 h-12 rounded-full bg-surface-container-low flex items-center justify-center mb-space-md text-primary-container">
+                                    <span class="material-symbols-outlined text-[24px]">wysiwyg</span>
+                                </div>
+                                <h3 class="font-title-md text-title-md text-on-surface mb-1">WordPress</h3>
+                                <p class="font-body-sm text-body-sm text-on-surface-variant">Header &amp; Footer script
+                                </p>
+                            </div>
+                            <div
+                                class="bg-white rounded-[20px] p-space-xl border border-outline-variant/30 shadow-sm flex flex-col items-center text-center">
+                                <div
+                                    class="w-12 h-12 rounded-full bg-surface-container-low flex items-center justify-center mb-space-md text-primary-container">
+                                    <span class="material-symbols-outlined text-[24px]">layers</span>
+                                </div>
+                                <h3 class="font-title-md text-title-md text-on-surface mb-1">Vue &amp; Nuxt</h3>
+                                <p class="font-body-sm text-body-sm text-on-surface-variant">Direct useHead support</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+                <!-- Interactive Live Sandbox Simulator Section -->
+                <section class="w-full bg-white py-space-xl lg:py-24 border-t border-outline-variant/30">
+                    <div class="max-w-7xl mx-auto px-margin">
+                        <div class="text-center max-w-2xl mx-auto mb-space-xl lg:mb-16">
+                            <div
+                                class="inline-block font-label-md text-label-md text-primary-container bg-secondary-fixed/40 px-space-md py-1 rounded-full uppercase tracking-wider mb-space-sm font-semibold">
+                                Built for Precision</div>
+                            <h2 class="font-headline-lg text-headline-lg text-on-surface tracking-tight mb-space-xs">
+                                Quiet intelligence, zero visual noise.
+                            </h2>
+                            <p class="font-body-md text-body-md text-on-surface-variant">
+                                Engineered to feel like a native extension of your digital product.
+                            </p>
+                        </div>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter mb-space-xl">
+                            <div
+                                class="rounded-[20px] p-space-xl border border-outline-variant/30 flex flex-col justify-between min-h-[280px] bg-white">
+                                <div>
+                                    <h3 class="font-headline-sm text-headline-sm text-on-surface mb-space-xs">
+                                        Beginner-Friendly Guidance</h3>
+                                    <p class="font-body-md text-body-md text-on-surface-variant mb-space-lg">
+                                        Clean step-by-step tooltips that adapt intelligently to where the visitor is
+                                        positioned on the page.
+                                    </p>
+                                </div>
+                                <div
+                                    class="bg-white border border-outline-variant/30 rounded-xl p-space-md flex items-center justify-between">
+                                    <div class="flex items-center gap-space-sm">
+                                        <img src="./src/assets/gnvia-logo.png" alt="gnvia logo"
+                                            class="w-6 h-6 object-contain flex-shrink-0">
+                                        <span class="font-body-sm text-body-sm text-on-surface font-medium">Select your
+                                            billing plan</span>
+                                    </div>
+                                    <span
+                                        class="px-space-sm py-1 rounded-full bg-secondary-fixed/40 text-primary-container font-label-sm text-label-sm font-semibold">Next
+                                        →</span>
+                                </div>
+                            </div>
+                            <div
+                                class="rounded-[20px] p-space-xl border border-outline-variant/30 flex flex-col justify-between min-h-[280px] bg-white">
+                                <div>
+                                    <h3 class="font-headline-sm text-headline-sm text-on-surface mb-space-xs">
+                                        Featherlight
+                                        Script</h3>
+                                    <p class="font-body-md text-body-md text-on-surface-variant mb-space-lg">
+                                        Single self-contained bundle with zero external dependencies so your Core Web
+                                        Vitals
+                                        and Lighthouse scores remain pristine.
+                                    </p>
+                                </div>
+                                <div class="flex items-baseline gap-space-sm">
+                                    <span class="font-display-lg text-display-lg text-primary-container">&lt;
+                                        50KB</span>
+                                    <span class="font-label-lg text-label-lg text-on-surface-variant">gzipped &amp;
+                                        standalone</span>
+                                </div>
+                            </div>
+                            <div
+                                class="rounded-[20px] p-space-xl border border-outline-variant/30 flex flex-col justify-between min-h-[280px] bg-white">
+                                <div>
+                                    <h3 class="font-headline-sm text-headline-sm text-on-surface mb-space-xs">Trilingual
+                                        AI Engine</h3>
+                                    <p class="font-body-md text-body-md text-on-surface-variant mb-space-lg">
+                                        Detects English, Hindi, and Hinglish automatically and guides visitors
+                                        step-by-step
+                                        in
+                                        their preferred language.
+                                    </p>
+                                </div>
+                                <div class="flex flex-wrap gap-space-sm">
+                                    <span
+                                        class="px-space-md py-1.5 rounded-full bg-white border border-primary-container text-primary-container font-label-lg text-label-lg font-medium">English</span>
+                                    <span
+                                        class="px-space-md py-1.5 rounded-full bg-white border border-primary-container text-primary-container font-label-lg text-label-lg font-medium">Hinglish</span>
+                                    <span
+                                        class="px-space-md py-1.5 rounded-full bg-white border border-primary-container text-primary-container font-label-lg text-label-lg font-medium">Hindi</span>
+                                </div>
+                            </div>
+                            <div
+                                class="rounded-[20px] p-space-xl border border-outline-variant/30 flex flex-col justify-between min-h-[280px] bg-white">
+                                <div>
+                                    <h3 class="font-headline-sm text-headline-sm text-on-surface mb-space-xs">Shadow DOM
+                                        Isolation &amp; Zero-Key Privacy</h3>
+                                    <p class="font-body-md text-body-md text-on-surface-variant mb-space-lg">
+                                        Runs 100% in-browser with zero cookie tracker footprint, Shadow DOM CSS
+                                        encapsulation,
+                                        and optional domain-locked proxy support.
+                                    </p>
+                                </div>
+                                <div class="flex items-center gap-space-lg text-on-surface-variant">
+                                    <div class="flex items-center gap-1.5">
+                                        <span
+                                            class="material-symbols-outlined text-primary-container text-[20px]">dashboard</span>
+                                        <span class="font-label-md text-label-md font-medium">SaaS</span>
+                                    </div>
+                                    <div class="flex items-center gap-1.5">
+                                        <span
+                                            class="material-symbols-outlined text-primary-container text-[20px]">school</span>
+                                        <span class="font-label-md text-label-md font-medium">Coaching</span>
+                                    </div>
+                                    <div class="flex items-center gap-1.5">
+                                        <span
+                                            class="material-symbols-outlined text-primary-container text-[20px]">shopping_bag</span>
+                                        <span class="font-label-md text-label-md font-medium">E-commerce</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Conversion CTA Banner -->
+                        <div
+                            class="rounded-[20px] p-space-xl md:p-16 text-center max-w-5xl mx-auto flex flex-col items-center">
+                            <div
+                                class="inline-block font-label-md text-label-md text-primary-container bg-secondary-fixed/40 px-space-md py-1 rounded-full uppercase tracking-wider mb-space-sm font-semibold">
+                                Get Started Today</div>
+                            <h2
+                                class="font-headline-lg text-headline-lg text-on-surface tracking-tight mb-space-sm max-w-2xl">
+                                Ready to guide your next 10,000 users?
+                            </h2>
+                            <p class="font-body-lg text-body-lg text-on-surface-variant max-w-xl mb-space-xl">
+                                Integrate gnvia in 60 seconds with one snippet. Zero API keys or credit card required
+                                for
+                                14 days.
+                            </p>
+                            <div class="flex flex-wrap items-center justify-center gap-space-md">
+                                <a class="px-space-xl py-3.5 rounded-full font-label-lg text-label-lg hover:text-on-primary transition-all bg-primary-container text-on-primary hover:bg-primary"
+                                    data-path="get-started" href="#pricing" data-view-target="pricing">
+                                    Start 14-Day Free Trial
+                                </a>
+                                <a class="px-space-xl py-3.5 rounded-full bg-white text-on-surface font-label-lg text-label-lg hover:bg-surface-container-low transition-all border border-primary-container"
+                                    data-path="demo" href="#how-it-works"
+                                    onclick="if(window.Gnvia){event.preventDefault();window.Gnvia.open();}">
+                                    Explore Interactive Demo
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+                <section class="w-full bg-white py-space-xl lg:py-24">
+                    <div class="max-w-7xl mx-auto px-margin">
+                        <div class="text-center max-w-2xl mx-auto mb-space-xl lg:mb-16">
+                            <div class="font-label-md text-label-md text-primary-container uppercase mb-space-sm">Built
+                                for
+                                Precision</div>
+                            <h2 class="font-headline-lg text-headline-lg text-on-surface">
+                                Quiet intelligence, zero visual noise.
+                            </h2>
+                        </div>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter">
+                            <div class="rounded-[20px] p-space-xl flex flex-col justify-between min-h-[280px]">
+                                <div>
+                                    <h3 class="font-headline-sm text-headline-sm text-on-surface mb-space-xs">
+                                        Beginner-Friendly Guidance</h3>
+                                    <p class="font-body-md text-body-md text-on-surface-variant mb-space-lg">
+                                        Clean step-by-step tooltips that adapt to where the user is on the page.
+                                    </p>
+                                </div>
+                                <div
+                                    class="bg-secondary-fixed/30 rounded-xl p-space-md flex items-center justify-between">
+                                    <div class="flex items-center gap-space-sm">
+                                        <img src="./src/assets/gnvia-logo.png" alt="gnvia logo"
+                                            class="w-6 h-6 object-contain flex-shrink-0">
+                                        <span class="font-body-sm text-body-sm text-on-surface font-medium">Select your
+                                            billing plan</span>
+                                    </div>
+                                    <span
+                                        class="px-space-sm py-1 rounded-full bg-white text-primary-container font-label-sm text-label-sm">Next
+                                        →</span>
+                                </div>
+                            </div>
+                            <div class="rounded-[20px] p-space-xl flex flex-col justify-between min-h-[280px]">
+                                <div>
+                                    <h3 class="font-headline-sm text-headline-sm text-on-surface mb-space-xs">
+                                        Featherlight
+                                        Script</h3>
+                                    <p class="font-body-md text-body-md text-on-surface-variant mb-space-lg">
+                                        Engineered as a single self-contained file so your Core Web Vitals stay
+                                        untouched.
+                                    </p>
+                                </div>
+                                <div class="flex items-baseline gap-space-sm">
+                                    <span class="font-display-lg text-display-lg text-primary-container">&lt;
+                                        50KB</span>
+                                    <span class="font-label-lg text-label-lg text-on-surface-variant">gzipped &amp;
+                                        standalone</span>
+                                </div>
+                            </div>
+                            <div class="rounded-[20px] p-space-xl flex flex-col justify-between min-h-[280px]">
+                                <div>
+                                    <h3 class="font-headline-sm text-headline-sm text-on-surface mb-space-xs">
+                                        Multilingual
+                                        AI Brain</h3>
+                                    <p class="font-body-md text-body-md text-on-surface-variant mb-space-lg">
+                                        Understands natural regional phrasing and responds in your visitor’s preferred
+                                        tongue.
+                                    </p>
+                                </div>
+                                <div class="flex flex-wrap gap-space-sm">
+                                    <span
+                                        class="px-space-md py-1.5 rounded-full bg-secondary-fixed/50 text-primary-container font-label-lg text-label-lg">English</span>
+                                    <span
+                                        class="px-space-md py-1.5 rounded-full bg-secondary-fixed/50 text-primary-container font-label-lg text-label-lg">Hinglish</span>
+                                    <span
+                                        class="px-space-md py-1.5 rounded-full bg-secondary-fixed/50 text-primary-container font-label-lg text-label-lg">Hindi</span>
+                                </div>
+                            </div>
+                            <div class="rounded-[20px] p-space-xl flex flex-col justify-between min-h-[280px]">
+                                <div>
+                                    <h3 class="font-headline-sm text-headline-sm text-on-surface mb-space-xs">Universal
+                                        Compatibility</h3>
+                                    <p class="font-body-md text-body-md text-on-surface-variant mb-space-lg">
+                                        Works seamlessly across SaaS dashboards, coaching portals, and e-commerce
+                                        storefronts.
+                                    </p>
+                                </div>
+                                <div class="flex items-center gap-space-lg text-on-surface-variant">
+                                    <div class="flex items-center gap-1.5">
+                                        <span
+                                            class="material-symbols-outlined text-primary-container text-[20px]">dashboard</span>
+                                        <span class="font-label-md text-label-md">SaaS</span>
+                                    </div>
+                                    <div class="flex items-center gap-1.5">
+                                        <span
+                                            class="material-symbols-outlined text-primary-container text-[20px]">school</span>
+                                        <span class="font-label-md text-label-md">Coaching</span>
+                                    </div>
+                                    <div class="flex items-center gap-1.5">
+                                        <span
+                                            class="material-symbols-outlined text-primary-container text-[20px]">shopping_bag</span>
+                                        <span class="font-label-md text-label-md">E-commerce</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </div>
+        <div id="view-pricing" class="hidden">
+            <div class="flex flex-col w-full bg-white">
+                <!-- Hero Section -->
+                <section
+                    class="relative w-full max-w-7xl mx-auto px-6 lg:px-12 pt-16 pb-20 text-center flex flex-col items-center">
+                    <!-- Top Pill Badge -->
+                    <div
+                        class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-white border border-slate-200/70 shadow-sm">
+                        <span class="w-2 h-2 rounded-full bg-tertiary-container animate-pulse"></span>
+                        <span
+                            class="font-label-md text-label-md text-on-surface-variant font-medium tracking-wide">Simple
+                            &amp; Transparent Pricing</span>
+                    </div>
+                    <!-- Main Title -->
+                    <h1
+                        class="mt-6 font-display-lg text-display-lg text-on-surface max-w-3xl tracking-tight leading-tight">
+                        Predictable pricing that scales with your growth.
+                    </h1>
+                    <p
+                        class="mt-4 font-body-lg text-body-lg text-on-surface-variant max-w-2xl font-normal leading-relaxed">
+                        No hidden setup fees. Start free for 14 days, upgrade when you need higher traffic and custom
+                        branding.
+                    </p>
+                    <!-- Billing Switcher -->
+                    <div
+                        class="mt-10 inline-flex items-center p-1.5 rounded-full bg-slate-100/80 border border-slate-200/70">
+                        <button
+                            class="px-5 py-2 rounded-full font-label-md text-label-md transition-all duration-200 bg-white text-primary-container shadow-sm font-semibold"
+                            id="billing-monthly">Billed Monthly</button><button
+                            class="px-5 py-2 rounded-full font-label-md text-label-md transition-all duration-200 flex items-center gap-2 text-on-surface-variant hover:text-on-surface"
+                            id="billing-annually"><span>Billed Annually</span><span
+                                class="px-2 py-0.5 rounded-full bg-secondary-fixed text-primary text-[10px] uppercase font-bold tracking-wider">Save
+                                20% Yearly</span></button>
+                    </div>
+                </section>
+                <!-- Pricing Cards Matrix -->
+                <section class="w-full max-w-7xl mx-auto px-6 lg:px-12 pb-24">
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-8 items-stretch"><!-- Tier 1: Starter -->
+                        <div
+                            class="flex flex-col justify-between p-8 rounded-3xl bg-white border border-slate-200/70 shadow-[0_4px_24px_rgba(0,0,0,0.03)] hover:shadow-[0_12px_36px_rgba(0,0,0,0.06)] transition-all duration-300">
+                            <div>
+                                <div class="flex justify-between items-center mb-6"><span
+                                        class="font-headline-sm text-headline-sm text-on-surface font-semibold">Starter</span><span
+                                        class="font-label-sm text-label-sm uppercase tracking-wider text-on-surface-variant px-3 py-1 rounded-full bg-slate-100 border border-slate-200/60 font-semibold">14-Day
+                                        Free Trial</span></div>
+                                <p class="font-body-md text-body-md text-on-surface-variant mb-6 leading-relaxed">
+                                    Perfect
+                                    for indie makers, individual landing pages, or single-product checkouts.</p>
+                                <div class="mb-2 flex items-baseline gap-2"><span
+                                        class="font-display-lg text-display-lg text-on-surface font-bold"
+                                        id="starter-price">₹999</span><span
+                                        class="font-body-sm text-body-sm text-on-surface-variant" id="starter-period">/
+                                        month</span></div>
+                                <div class="text-body-sm font-body-sm text-on-surface-variant mb-6 min-h-[20px]"
+                                    id="starter-billed-note">billed monthly</div>
+                                <div class="space-y-4 pt-4 border-t border-slate-100">
+                                    <div class="flex items-center gap-3"><span
+                                            class="material-symbols-outlined text-primary-container text-lg">check_circle</span><span
+                                            class="font-body-md text-body-md text-on-surface"><strong>1 Registered
+                                                Domain</strong> or 1 specific URL</span></div>
+                                    <div class="flex items-center gap-3"><span
+                                            class="material-symbols-outlined text-primary-container text-lg">check_circle</span><span
+                                            class="font-body-md text-body-md text-on-surface">Up to 1,000 guided
+                                            sessions /
+                                            month</span></div>
+                                    <div class="flex items-center gap-3"><span
+                                            class="material-symbols-outlined text-primary-container text-lg">check_circle</span><span
+                                            class="font-body-md text-body-md text-on-surface">1-line standalone script
+                                            embed
+                                            (&lt; 50KB)</span></div>
+                                    <div class="flex items-center gap-3"><span
+                                            class="material-symbols-outlined text-primary-container text-lg">check_circle</span><span
+                                            class="font-body-md text-body-md text-on-surface">Smart button &amp; element
+                                            spotlight guidance</span></div>
+                                    <div class="flex items-center gap-3"><span
+                                            class="material-symbols-outlined text-primary-container text-lg">check_circle</span><span
+                                            class="font-body-md text-body-md text-on-surface">Standard email &amp;
+                                            community
+                                            support</span></div>
+                                </div>
+                            </div>
+                            <div class="pt-8"><button
+                                    class="w-full py-3.5 px-6 rounded-full font-label-lg text-label-lg font-semibold bg-slate-100 text-on-surface hover:bg-slate-200/80 transition-colors shadow-sm">Start
+                                    14-Day Free Trial</button></div>
+                        </div><!-- Tier 2: Plus (Featured) -->
+                        <div
+                            class="relative flex flex-col justify-between p-8 rounded-3xl bg-white border-2 border-primary-container/30 shadow-[0_16px_40px_-6px_rgba(26,86,219,0.12)] hover:shadow-[0_20px_50px_-4px_rgba(26,86,219,0.18)] transition-all duration-300 md:-translate-y-3">
+                            <div
+                                class="absolute -top-3.5 left-1/2 -translate-x-1/2 px-4 py-1 rounded-full bg-secondary-fixed text-primary font-label-sm text-label-sm uppercase tracking-wider font-bold shadow-sm">
+                                Most Popular</div>
+                            <div>
+                                <div class="flex justify-between items-center mb-6 pt-2"><span
+                                        class="font-headline-sm text-headline-sm text-on-surface font-semibold">Plus</span><span
+                                        class="material-symbols-outlined text-primary-container"
+                                        style="font-variation-settings: &quot;FILL&quot; 1;">auto_awesome</span></div>
+                                <p class="font-body-md text-body-md text-on-surface-variant mb-6 leading-relaxed">
+                                    High-converting SaaS, web apps, and growing digital storefronts.</p>
+                                <div class="mb-2 flex items-baseline gap-2"><span
+                                        class="font-display-lg text-display-lg text-on-surface font-bold"
+                                        id="plus-price">₹1,999</span><span
+                                        class="font-body-sm text-body-sm text-on-surface-variant" id="plus-period">/
+                                        month</span></div>
+                                <div class="text-body-sm font-body-sm text-on-surface-variant mb-6 min-h-[20px]"
+                                    id="plus-billed-note">billed monthly</div>
+                                <div class="space-y-4 pt-4 border-t border-slate-100">
+                                    <div class="flex items-center gap-3"><span
+                                            class="material-symbols-outlined text-primary-container text-lg">check_circle</span><span
+                                            class="font-body-md text-body-md text-on-surface font-medium"><strong>Up to
+                                                3
+                                                Registered Domains</strong> or URLs</span></div>
+                                    <div class="flex items-center gap-3"><span
+                                            class="material-symbols-outlined text-primary-container text-lg">check_circle</span><span
+                                            class="font-body-md text-body-md text-on-surface">Up to 10,000 guided
+                                            sessions /
+                                            month</span></div>
+                                    <div class="flex items-center gap-3"><span
+                                            class="material-symbols-outlined text-primary-container text-lg">check_circle</span><span
+                                            class="font-body-md text-body-md text-on-surface">Multi-step interactive
+                                            onboarding flows &amp; tours</span></div>
+                                    <div class="flex items-center gap-3"><span
+                                            class="material-symbols-outlined text-primary-container text-lg">check_circle</span><span
+                                            class="font-body-md text-body-md text-on-surface">Trilingual AI Engine:
+                                            English,
+                                            Hindi, Hinglish</span></div>
+                                    <div class="flex items-center gap-3"><span
+                                            class="material-symbols-outlined text-primary-container text-lg">check_circle</span><span
+                                            class="font-body-md text-body-md text-on-surface">Onboarding completion
+                                            &amp;
+                                            drop-off analytics</span></div>
+                                    <div class="flex items-center gap-3"><span
+                                            class="material-symbols-outlined text-primary-container text-lg">check_circle</span><span
+                                            class="font-body-md text-body-md text-on-surface">Self-healing DOM
+                                            selectors</span></div>
+                                </div>
+                            </div>
+                            <div class="pt-8"><button
+                                    class="w-full py-3.5 px-6 rounded-full font-label-lg text-label-lg font-semibold bg-[#1a56db] text-white hover:bg-primary transition-all duration-200 shadow-[0_4px_20px_rgba(26,86,219,0.3)]">Get
+                                    Started with Plus</button></div>
+                        </div><!-- Tier 3: Pro -->
+                        <div
+                            class="flex flex-col justify-between p-8 rounded-3xl bg-white border border-slate-200/70 shadow-[0_4px_24px_rgba(0,0,0,0.03)] hover:shadow-[0_12px_36px_rgba(0,0,0,0.06)] transition-all duration-300">
+                            <div>
+                                <div class="flex justify-between items-center mb-6"><span
+                                        class="font-headline-sm text-headline-sm text-on-surface font-semibold">Pro</span><span
+                                        class="font-label-sm text-label-sm uppercase tracking-wider text-on-surface-variant px-3 py-1 rounded-full bg-slate-100 border border-slate-200/60 font-semibold">High
+                                        Volume</span></div>
+                                <p class="font-body-md text-body-md text-on-surface-variant mb-6 leading-relaxed">
+                                    Scaling
+                                    platforms requiring comprehensive multi-domain coverage and bespoke tuning.</p>
+                                <div class="mb-2 flex items-baseline gap-2"><span
+                                        class="font-display-lg text-display-lg text-on-surface font-bold"
+                                        id="pro-price">₹4,999</span><span
+                                        class="font-body-sm text-body-sm text-on-surface-variant" id="pro-period">/
+                                        month</span></div>
+                                <div class="text-body-sm font-body-sm text-on-surface-variant mb-6 min-h-[20px]"
+                                    id="pro-billed-note">billed monthly</div>
+                                <div class="space-y-4 pt-4 border-t border-slate-100">
+                                    <div class="flex items-center gap-3"><span
+                                            class="material-symbols-outlined text-primary-container text-lg">check_circle</span><span
+                                            class="font-body-md text-body-md text-on-surface"><strong>Up to 10
+                                                Registered
+                                                Domains</strong> or URLs</span></div>
+                                    <div class="flex items-center gap-3"><span
+                                            class="material-symbols-outlined text-primary-container text-lg">check_circle</span><span
+                                            class="font-body-md text-body-md text-on-surface">Up to 50,000 guided
+                                            sessions /
+                                            month</span></div>
+                                    <div class="flex items-center gap-3"><span
+                                            class="material-symbols-outlined text-primary-container text-lg">check_circle</span><span
+                                            class="font-body-md text-body-md text-on-surface">Custom brand color token
+                                            sync
+                                            &amp; bespoke CSS</span></div>
+                                    <div class="flex items-center gap-3"><span
+                                            class="material-symbols-outlined text-primary-container text-lg">check_circle</span><span
+                                            class="font-body-md text-body-md text-on-surface">Full analytics &amp;
+                                            funnel
+                                            drop-off CSV export</span></div>
+                                    <div class="flex items-center gap-3"><span
+                                            class="material-symbols-outlined text-primary-container text-lg">check_circle</span><span
+                                            class="font-body-md text-body-md text-on-surface">Priority 24/7 Slack &amp;
+                                            email engineering support</span></div>
+                                    <div class="flex items-center gap-3"><span
+                                            class="material-symbols-outlined text-primary-container text-lg">check_circle</span><span
+                                            class="font-body-md text-body-md text-on-surface">Domain whitelist &amp;
+                                            security sandboxing</span></div>
+                                </div>
+                            </div>
+                            <div class="pt-8"><button
+                                    class="w-full py-3.5 px-6 rounded-full font-label-lg text-label-lg font-semibold bg-slate-100 text-on-surface hover:bg-slate-200/80 transition-colors shadow-sm">Start
+                                    Pro Plan</button></div>
+                        </div>
+                    </div>
+                </section>
+                <section class="w-full max-w-5xl mx-auto px-6 lg:px-12 py-12">
+                    <div
+                        class="rounded-3xl bg-white border border-slate-200/70 p-8 md:p-12 shadow-[0_8px_30px_rgb(0,0,0,0.02)]">
+                        <div class="flex items-center gap-3 mb-3"><span
+                                class="material-symbols-outlined text-primary-container text-2xl">lock</span><span
+                                class="font-label-sm text-label-sm uppercase tracking-wider text-primary font-bold">Domain
+                                vs. URL Locking Architecture</span></div>
+                        <h3 class="font-headline-md text-headline-md text-on-surface font-semibold mb-3">Every plan slot
+                            is
+                            flexible by design.</h3>
+                        <p class="font-body-md text-body-md text-on-surface-variant leading-relaxed mb-8">Lock your
+                            script
+                            to an entire root domain (e.g., <code>acme.com</code> and all subpages) OR pinpoint a single
+                            critical URL path (e.g., <code>https://acme.com/checkout</code> or
+                            <code>/onboarding</code>).
+                            Strictly enforced via cryptographic origin headers to prevent unauthorized script
+                            injections.
+                        </p><!-- Compact Interactive Checker Simulator -->
+                        <div class="rounded-2xl bg-white border border-slate-200/70 p-6 shadow-sm"><span
+                                class="font-title-md text-title-md text-on-surface font-semibold block mb-2">Test Domain
+                                /
+                                URL Lock Simulator</span>
+                            <p class="font-body-sm text-body-sm text-on-surface-variant mb-4">Test how gnvia classifies
+                                and
+                                protects your application deployment slot:</p>
+                            <div class="flex flex-col sm:flex-row gap-3 items-stretch"><input
+                                    class="flex-1 px-4 py-3 rounded-full bg-slate-50 border border-slate-200/70 text-body-md font-body-md text-on-surface placeholder:text-on-surface-variant outline-none focus:ring-2 focus:ring-primary-container"
+                                    id="lock-input" placeholder="e.g., myapp.com or https://store.com/checkout"
+                                    type="text" value="myapp.com"><button
+                                    class="px-6 py-3 rounded-full font-label-md text-label-md font-semibold bg-primary-container text-on-primary hover:bg-primary transition-all duration-200 shadow-sm"
+                                    id="test-lock-btn" type="button">Test Lock Simulation</button></div>
+                            <div class="flex flex-wrap gap-2 mt-4 items-center"><span
+                                    class="font-label-sm text-label-sm text-on-surface-variant font-medium">Quick
+                                    presets:</span><button
+                                    class="preset-btn px-3 py-1 rounded-full bg-white border border-slate-200/80 hover:bg-slate-50 text-xs font-medium text-on-surface transition-colors"
+                                    data-target="example.com" type="button">example.com (Root Domain)</button><button
+                                    class="preset-btn px-3 py-1 rounded-full bg-white border border-slate-200/80 hover:bg-slate-50 text-xs font-medium text-on-surface transition-colors"
+                                    data-target="https://app.io/billing" type="button">https://app.io/billing (Path
+                                    URL)</button><button
+                                    class="preset-btn px-3 py-1 rounded-full bg-white border border-slate-200/80 hover:bg-slate-50 text-xs font-medium text-on-surface transition-colors"
+                                    data-target="staging.saas.co" type="button">staging.saas.co (Subdomain)</button>
+                            </div>
+                            <!-- Dynamic Status Indicator Box -->
+                            <div
+                                class="mt-6 p-4 rounded-xl bg-slate-50 border border-slate-200/60 grid grid-cols-1 sm:grid-cols-3 gap-4 border-t-0">
+                                <div class="flex flex-col gap-1"><span
+                                        class="font-label-sm text-label-sm uppercase tracking-wider text-on-surface-variant font-medium">Lock
+                                        Mode</span><span class="font-body-md text-body-md font-semibold text-primary"
+                                        id="sim-lock-mode">Domain-Wide Wildcard (*.myapp.com)</span></div>
+                                <div class="flex flex-col gap-1"><span
+                                        class="font-label-sm text-label-sm uppercase tracking-wider text-on-surface-variant font-medium">Script
+                                        Embed Status</span><span
+                                        class="font-body-md text-body-md font-semibold text-on-surface flex items-center gap-1.5"
+                                        id="sim-embed-status"><span
+                                            class="material-symbols-outlined text-primary-container text-base">verified</span>
+                                        Authorized &amp; Protected</span></div>
+                                <div class="flex flex-col gap-1"><span
+                                        class="font-label-sm text-label-sm uppercase tracking-wider text-on-surface-variant font-medium">Plan
+                                        Slot Consumption</span><span
+                                        class="font-body-md text-body-md font-semibold text-on-surface"
+                                        id="sim-quota-status">1 of Allocated Slots Consumed</span></div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+                <!-- Interactive ROI Calculator Section -->
+                <section class="w-full max-w-5xl mx-auto px-6 lg:px-12 py-16">
+                    <div
+                        class="rounded-3xl bg-white border border-slate-200/70 p-8 md:p-12 shadow-[0_8px_30px_rgb(0,0,0,0.02)] flex flex-col md:flex-row items-center justify-between gap-12">
+                        <!-- Controls -->
+                        <div class="w-full md:w-1/2 flex flex-col gap-6">
+                            <div>
+                                <span
+                                    class="font-label-sm text-label-sm uppercase tracking-wider text-primary font-bold">Interactive
+                                    ROI Calculator</span>
+                                <h3 class="mt-2 font-headline-md text-headline-md text-on-surface font-semibold">
+                                    Calculate your operational lift
+                                </h3>
+                                <p class="mt-2 font-body-sm text-body-sm text-on-surface-variant">
+                                    See how autonomous walkthroughs alleviate human support queues while turning passive
+                                    drops into completed checkouts.
+                                </p>
+                            </div>
+                            <div class="space-y-3">
+                                <div class="flex justify-between items-center">
+                                    <label class="font-label-md text-label-md text-on-surface font-medium"
+                                        for="visitor-slider">Monthly Active Visitors</label>
+                                    <span class="font-headline-sm text-headline-sm text-primary font-bold"
+                                        id="visitor-val">45,000</span>
+                                </div>
+                                <input
+                                    class="w-full h-2 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-primary-container"
+                                    id="visitor-slider" max="250000" min="5000" step="5000" type="range" value="45000">
+                                <div class="flex justify-between text-[11px] font-body-sm text-on-surface-variant">
+                                    <span>5k visitors</span>
+                                    <span>125k visitors</span>
+                                    <span>250k+ visitors</span>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Live Calculated Output Metrics -->
+                        <div class="w-full md:w-1/2 grid grid-cols-2 gap-4">
+                            <div
+                                class="p-6 rounded-2xl bg-white border border-slate-200/70 shadow-sm flex flex-col justify-center">
+                                <div class="flex items-center gap-2 mb-2">
+                                    <span
+                                        class="material-symbols-outlined text-primary-container text-xl">headset_off</span>
+                                    <span
+                                        class="font-label-sm text-label-sm text-on-surface-variant uppercase font-semibold">Support
+                                        Load</span>
+                                </div>
+                                <div class="font-display-lg text-display-lg font-bold text-on-surface leading-none mb-1"
+                                    id="support-metric">
+                                    -62%
+                                </div>
+                                <p class="font-body-sm text-body-sm text-on-surface-variant">
+                                    Repetitive FAQs deflected via in-situ guidance
+                                </p>
+                            </div>
+                            <div
+                                class="p-6 rounded-2xl bg-white border border-slate-200/70 shadow-sm flex flex-col justify-center">
+                                <div class="flex items-center gap-2 mb-2">
+                                    <span
+                                        class="material-symbols-outlined text-primary-container text-xl">trending_up</span>
+                                    <span
+                                        class="font-label-sm text-label-sm text-on-surface-variant uppercase font-semibold">Activation
+                                        Rate</span>
+                                </div>
+                                <div class="font-display-lg text-display-lg font-bold text-on-surface leading-none mb-1"
+                                    id="activation-metric">
+                                    +28%
+                                </div>
+                                <p class="font-body-sm text-body-sm text-on-surface-variant">
+                                    First session milestone completion
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+                <!-- Visual Feature Breakdown Matrix (Rich Graphic/Table) -->
+                <section class="w-full max-w-5xl mx-auto px-6 lg:px-12 py-12">
+                    <div class="text-center mb-10">
+                        <span class="font-label-sm text-label-sm uppercase tracking-wider text-primary font-bold">Deep
+                            Dive</span>
+                        <h3 class="mt-2 font-headline-md text-headline-md text-on-surface font-semibold">
+                            Feature &amp; Capability Matrix
+                        </h3>
+                    </div>
+                    <div
+                        class="rounded-3xl bg-white border border-slate-200/70 p-6 md:p-8 shadow-[0_8px_30px_rgb(0,0,0,0.02)] space-y-4">
+                        <div
+                            class="grid grid-cols-4 pb-4 border-b border-slate-100 text-on-surface-variant font-label-md text-label-md uppercase tracking-wider">
+                            <span class="col-span-1">Capability</span>
+                            <span class="text-center">Starter</span>
+                            <span class="text-center text-primary font-semibold">Plus</span>
+                            <span class="text-center">Pro</span>
+                        </div>
+                        <div
+                            class="grid grid-cols-4 py-3 items-center hover:bg-slate-50/70 rounded-xl px-2 transition-colors">
+                            <span class="col-span-1 font-body-md text-body-md text-on-surface font-medium">Spotlight
+                                Pinpointing</span>
+                            <span class="text-center"><span
+                                    class="material-symbols-outlined text-primary-container text-sm">check</span></span>
+                            <span class="text-center"><span
+                                    class="material-symbols-outlined text-primary-container text-sm">check</span></span>
+                            <span class="text-center"><span
+                                    class="material-symbols-outlined text-primary-container text-sm">check</span></span>
+                        </div>
+                        <div
+                            class="grid grid-cols-4 py-3 items-center hover:bg-slate-50/70 rounded-xl px-2 transition-colors">
+                            <span class="col-span-1 font-body-md text-body-md text-on-surface font-medium">Trilingual AI
+                                (EN / हिंदी / Hinglish)</span>
+                            <span class="text-center text-slate-300 font-body-sm">—</span>
+                            <span class="text-center"><span
+                                    class="material-symbols-outlined text-primary-container text-sm">check</span></span>
+                            <span class="text-center"><span
+                                    class="material-symbols-outlined text-primary-container text-sm">check</span></span>
+                        </div>
+                        <div
+                            class="grid grid-cols-4 py-3 items-center hover:bg-slate-50/70 rounded-xl px-2 transition-colors">
+                            <span class="col-span-1 font-body-md text-body-md text-on-surface font-medium">Zero-code
+                                Shadow
+                                DOM Scanner</span>
+                            <span class="text-center"><span
+                                    class="material-symbols-outlined text-primary-container text-sm">check</span></span>
+                            <span class="text-center"><span
+                                    class="material-symbols-outlined text-primary-container text-sm">check</span></span>
+                            <span class="text-center"><span
+                                    class="material-symbols-outlined text-primary-container text-sm">check</span></span>
+                        </div>
+                        <div
+                            class="grid grid-cols-4 py-3 items-center hover:bg-slate-50/70 rounded-xl px-2 transition-colors">
+                            <span class="col-span-1 font-body-md text-body-md text-on-surface font-medium">Private Model
+                                Finetune</span>
+                            <span class="text-center text-slate-300 font-body-sm">—</span>
+                            <span class="text-center text-slate-300 font-body-sm">—</span>
+                            <span class="text-center"><span
+                                    class="material-symbols-outlined text-primary-container text-sm">check</span></span>
+                        </div>
+                    </div>
+                </section>
+                <!-- Minimalist Billing FAQ Accordion -->
+                <section class="w-full max-w-4xl mx-auto px-6 lg:px-12 py-16">
+                    <div class="text-center mb-12">
+                        <h3 class="font-headline-lg text-headline-lg text-on-surface font-semibold tracking-tight">
+                            Frequently Asked Questions</h3>
+                        <p class="mt-2 font-body-md text-body-md text-on-surface-variant">Everything you need to know
+                            about
+                            gnvia licensing, onboarding setups, and billing.</p>
+                    </div>
+                    <div class="space-y-4" id="faq-list"><!-- Item 1 -->
+                        <div
+                            class="faq-item rounded-2xl bg-white border border-slate-200/70 p-6 shadow-sm transition-all duration-200 cursor-pointer hover:border-slate-300">
+                            <div class="flex justify-between items-center gap-4"><span
+                                    class="font-title-md text-title-md text-on-surface font-semibold">Can I mix full
+                                    root
+                                    domains and specific URLs within my plan slots?</span><span
+                                    class="material-symbols-outlined text-on-surface-variant transition-transform duration-300 faq-icon">expand_more</span>
+                            </div>
+                            <div class="faq-content hidden mt-3 pt-3 border-t border-slate-100">
+                                <p class="font-body-md text-body-md text-on-surface-variant leading-relaxed">Yes. Each
+                                    plan
+                                    slot can be configured either as an entire root domain (e.g., example.com covering
+                                    all
+                                    paths) or an exact URL route (e.g., https://example.com/checkout). You can reassign
+                                    or
+                                    edit slots anytime in your dashboard.</p>
+                            </div>
+                        </div><!-- Item 2 -->
+                        <div
+                            class="faq-item rounded-2xl bg-white border border-slate-200/70 p-6 shadow-sm transition-all duration-200 cursor-pointer hover:border-slate-300">
+                            <div class="flex justify-between items-center gap-4"><span
+                                    class="font-title-md text-title-md text-on-surface font-semibold">Can I easily
+                                    switch
+                                    between monthly and annual billing?</span><span
+                                    class="material-symbols-outlined text-on-surface-variant transition-transform duration-300 faq-icon">expand_more</span>
+                            </div>
+                            <div class="faq-content hidden mt-3 pt-3 border-t border-slate-100">
+                                <p class="font-body-md text-body-md text-on-surface-variant leading-relaxed">Yes, you
+                                    can
+                                    upgrade, downgrade, or switch billing cadences anytime directly from your billing
+                                    workspace. When switching to yearly, your 20% discount applies immediately, and
+                                    unused
+                                    monthly balance is prorated.</p>
+                            </div>
+                        </div><!-- Item 3 -->
+                        <div
+                            class="faq-item rounded-2xl bg-white border border-slate-200/70 p-6 shadow-sm transition-all duration-200 cursor-pointer hover:border-slate-300">
+                            <div class="flex justify-between items-center gap-4"><span
+                                    class="font-title-md text-title-md text-on-surface font-semibold">What happens if my
+                                    site reaches its monthly guided session limit?</span><span
+                                    class="material-symbols-outlined text-on-surface-variant transition-transform duration-300 faq-icon">expand_more</span>
+                            </div>
+                            <div class="faq-content hidden mt-3 pt-3 border-t border-slate-100">
+                                <p class="font-body-md text-body-md text-on-surface-variant leading-relaxed">Your
+                                    website
+                                    visitors will never experience abrupt errors. GNVIA gracefully defers to your
+                                    fallback
+                                    tooltips, sends an automated warning to your admin email at 80% and 100% capacity,
+                                    and
+                                    allows one-click auto-burst seat expansion so user onboarding never halts.</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+                <!-- Bottom Conversion Banner -->
+                <section class="w-full max-w-7xl mx-auto px-6 lg:px-12 py-20">
+                    <div
+                        class="rounded-3xl bg-white border border-slate-200/70 p-10 md:p-16 text-center flex flex-col items-center shadow-[0_8px_30px_rgb(0,0,0,0.03)]">
+                        <span class="w-3 h-3 rounded-full bg-tertiary-container mb-4"></span>
+                        <h2 class="font-display-lg text-display-lg text-on-surface max-w-2xl font-bold tracking-tight">
+                            Ready
+                            to guide your next 10,000 users?</h2>
+                        <p class="mt-4 font-body-lg text-body-lg text-on-surface-variant max-w-xl">Integrate the ambient
+                            co-pilot in under 60 seconds. Zero engineers needed to launch your initial flow.</p>
+                        <div class="mt-8 flex flex-col sm:flex-row items-center gap-4"><button
+                                class="w-full sm:w-auto px-8 py-3.5 rounded-full font-label-lg text-label-lg font-semibold bg-[#1a56db] text-on-primary hover:bg-primary transition-all duration-200 shadow-[0_4px_20px_rgba(26,86,219,0.3)]">Start
+                                14-Day Free Trial</button><button
+                                class="w-full sm:w-auto px-8 py-3.5 rounded-full font-label-lg text-label-lg font-semibold bg-white border border-slate-200/80 text-on-surface hover:bg-slate-50 transition-colors shadow-sm">Schedule
+                                Interactive Demo</button></div>
+                        <div class="mt-6 flex items-center gap-2 text-on-surface-variant font-body-sm text-body-sm">
+                            <span
+                                class="material-symbols-outlined text-primary-container text-base">check_circle</span><span>No
+                                credit card required • Instant 60-second setup • Cancel anytime</span></div>
+                    </div>
+                </section>
+                <!-- Inline Micro-interactions Vanilla JavaScript -->
+                <script>
+                    // Exact Pricing Math & dynamic billing toggle
+                    const btnMonthly = document.getElementById('billing-monthly');
+                    const btnAnnually = document.getElementById('billing-annually');
+
+                    const starterPrice = document.getElementById('starter-price');
+                    const starterPeriod = document.getElementById('starter-period');
+                    const starterBilledNote = document.getElementById('starter-billed-note');
+
+                    const plusPrice = document.getElementById('plus-price');
+                    const plusPeriod = document.getElementById('plus-period');
+                    const plusBilledNote = document.getElementById('plus-billed-note');
+
+                    const proPrice = document.getElementById('pro-price');
+                    const proPeriod = document.getElementById('pro-period');
+                    const proBilledNote = document.getElementById('pro-billed-note');
+
+                    function setBillingPlan(isAnnual) {
+                        if (isAnnual) {
+                            // Toggle UI
+                            btnAnnually.classList.add('bg-white', 'text-primary-container', 'shadow-sm', 'font-semibold');
+                            btnAnnually.classList.remove('text-on-surface-variant');
+                            btnMonthly.classList.remove('bg-white', 'text-primary-container', 'shadow-sm', 'font-semibold');
+                            btnMonthly.classList.add('text-on-surface-variant');
+
+                            // Starter: ₹799 / mo, billed ₹9,588 / yr
+                            if (starterPrice) starterPrice.textContent = '₹799';
+                            if (starterPeriod) starterPeriod.textContent = '/ month';
+                            if (starterBilledNote) starterBilledNote.textContent = 'billed ₹9,588 / year';
+
+                            // Plus: ₹1,599 / mo, billed ₹19,188 / yr
+                            if (plusPrice) plusPrice.textContent = '₹1,599';
+                            if (plusPeriod) plusPeriod.textContent = '/ month';
+                            if (plusBilledNote) plusBilledNote.textContent = 'billed ₹19,188 / year';
+
+                            // Pro: ₹3,999 / mo, billed ₹47,988 / yr
+                            if (proPrice) proPrice.textContent = '₹3,999';
+                            if (proPeriod) proPeriod.textContent = '/ month';
+                            if (proBilledNote) proBilledNote.textContent = 'billed ₹47,988 / year';
+                        } else {
+                            // Monthly UI
+                            btnMonthly.classList.add('bg-white', 'text-primary-container', 'shadow-sm', 'font-semibold');
+                            btnMonthly.classList.remove('text-on-surface-variant');
+                            btnAnnually.classList.remove('bg-white', 'text-primary-container', 'shadow-sm', 'font-semibold');
+                            btnAnnually.classList.add('text-on-surface-variant');
+
+                            // Starter: ₹999 / mo
+                            if (starterPrice) starterPrice.textContent = '₹999';
+                            if (starterPeriod) starterPeriod.textContent = '/ month';
+                            if (starterBilledNote) starterBilledNote.textContent = 'billed monthly';
+
+                            // Plus: ₹1,999 / mo
+                            if (plusPrice) plusPrice.textContent = '₹1,999';
+                            if (plusPeriod) plusPeriod.textContent = '/ month';
+                            if (plusBilledNote) plusBilledNote.textContent = 'billed monthly';
+
+                            // Pro: ₹4,999 / mo
+                            if (proPrice) proPrice.textContent = '₹4,999';
+                            if (proPeriod) proPeriod.textContent = '/ month';
+                            if (proBilledNote) proBilledNote.textContent = 'billed monthly';
+                        }
+                    }
+
+                    if (btnMonthly && btnAnnually) {
+                        btnMonthly.addEventListener('click', () => setBillingPlan(false));
+                        btnAnnually.addEventListener('click', () => setBillingPlan(true));
+                        // Initialize to monthly as default
+                        setBillingPlan(false);
+                    }
+
+                    // Domain / URL Lock Simulator Logic
+                    const lockInput = document.getElementById('lock-input');
+                    const testLockBtn = document.getElementById('test-lock-btn');
+                    const simLockMode = document.getElementById('sim-lock-mode');
+                    const simEmbedStatus = document.getElementById('sim-embed-status');
+                    const simQuotaStatus = document.getElementById('sim-quota-status');
+                    const presetBtns = document.querySelectorAll('.preset-btn');
+
+                    function evaluateLock(val) {
+                        const trimmed = (val || '').trim();
+                        if (!trimmed) return;
+                        if (trimmed.includes('/') && (trimmed.startsWith('http://') || trimmed.startsWith('https://') || trimmed.includes('.com/') || trimmed.includes('.io/') || trimmed.includes('.co/'))) {
+                            simLockMode.textContent = `Exact Path Locked (${trimmed})`;
+                            simEmbedStatus.innerHTML = '<span class="material-symbols-outlined text-primary-container text-base">verified</span> Route Sandboxed & Verified';
+                            simQuotaStatus.textContent = '1 Path-Specific URL Slot Consumed';
+                        } else if (trimmed.startsWith('staging.') || trimmed.startsWith('test.')) {
+                            simLockMode.textContent = `Subdomain Isolated (${trimmed})`;
+                            simEmbedStatus.innerHTML = '<span class="material-symbols-outlined text-primary-container text-base">verified</span> Subdomain Whitelisted';
+                            simQuotaStatus.textContent = '1 Environment Slot Consumed';
+                        } else {
+                            const cleanDomain = trimmed.replace(/^https?:\/\//, '').split('/')[0];
+                            simLockMode.textContent = `Domain-Wide Wildcard (*.${cleanDomain})`;
+                            simEmbedStatus.innerHTML = '<span class="material-symbols-outlined text-primary-container text-base">verified</span> Authorized & Protected';
+                            simQuotaStatus.textContent = '1 of Allocated Domain Slots Consumed';
+                        }
+                    }
+
+                    if (testLockBtn && lockInput) {
+                        testLockBtn.addEventListener('click', () => evaluateLock(lockInput.value));
+                        lockInput.addEventListener('keypress', (e) => {
+                            if (e.key === 'Enter') evaluateLock(lockInput.value);
+                        });
+                    }
+
+                    presetBtns.forEach(btn => {
+                        btn.addEventListener('click', () => {
+                            const target = btn.getAttribute('data-target');
+                            if (lockInput && target) {
+                                lockInput.value = target;
+                                evaluateLock(target);
+                            }
+                        });
+                    });
+
+                    // ROI Calculator Slider dynamic values
+                    const slider = document.getElementById('visitor-slider');
+                    const visitorVal = document.getElementById('visitor-val');
+                    const supportMetric = document.getElementById('support-metric');
+                    const activationMetric = document.getElementById('activation-metric');
+
+                    if (slider && visitorVal) {
+                        slider.addEventListener('input', (e) => {
+                            const val = parseInt(e.target.value, 10);
+                            visitorVal.textContent = val.toLocaleString();
+
+                            // Realistic scaling response
+                            const ratio = (val - 5000) / (250000 - 5000);
+                            const deflection = Math.round(50 + (ratio * 25)); // 50% to 75%
+                            const activation = Math.round(20 + (ratio * 16)); // 20% to 36%
+                            if (supportMetric) supportMetric.textContent = `-${deflection}%`;
+                            if (activationMetric) activationMetric.textContent = `+${activation}%`;
+                        });
+                    }
+
+                    // Minimalist Accordion
+                    const faqItems = document.querySelectorAll('.faq-item');
+                    faqItems.forEach(item => {
+                        item.addEventListener('click', () => {
+                            const content = item.querySelector('.faq-content');
+                            const icon = item.querySelector('.faq-icon');
+                            const isHidden = content.classList.contains('hidden');
+
+                            // Collapse all others
+                            faqItems.forEach(other => {
+                                const otherContent = other.querySelector('.faq-content');
+                                const otherIcon = other.querySelector('.faq-icon');
+                                if (otherContent && other !== item) {
+                                    otherContent.classList.add('hidden');
+                                    if (otherIcon) otherIcon.style.transform = 'rotate(0deg)';
+                                }
+                            });
+
+                            if (isHidden) {
+                                content.classList.remove('hidden');
+                                if (icon) icon.style.transform = 'rotate(180deg)';
+                            } else {
+                                content.classList.add('hidden');
+                                if (icon) icon.style.transform = 'rotate(0deg)';
+                            }
+                        });
+                    });
+                </script>
+            </div>
+        </div>
+    </main>
+    <footer class="w-full bg-white pt-space-xl pb-space-xl border-t border-slate-200/70 mt-auto">
+        <div class="max-w-7xl mx-auto px-6 lg:px-12">
+            <div
+                class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-6 gap-space-xl pb-space-xl border-b border-slate-200/70">
+                <div class="lg:col-span-2 flex flex-col justify-between space-y-space-md">
+                    <div>
+                        <a class="inline-flex items-center gap-space-sm mb-space-sm" data-path="product"
+                            data-view-target="home" href="#home">
+                            <img alt="gnvia" class="h-7 w-auto object-contain" src="./src/assets/gnvia-logo.png">
+                            <span class="font-headline-sm text-headline-sm text-on-surface tracking-tight">gnvia</span>
+                        </a>
+                        <p
+                            class="font-body-md text-body-md text-on-surface-variant max-w-sm mb-space-md leading-relaxed">
+                            The standalone AI Website Co-pilot and Interactive Onboarding Guide. Guiding visitors in
+                            English, Hindi, and Hinglish.
+                        </p>
+                        <div class="flex items-center gap-space-xs mb-space-md">
+                            <a class="px-space-md py-1.5 rounded-full bg-secondary-fixed/40 hover:bg-secondary-fixed/60 text-primary-container font-label-md text-label-md transition-colors inline-flex items-center gap-1"
+                                data-view-target="home" href="#how-it-works">About Us</a>
+                            <a class="px-space-md py-1.5 rounded-full border border-primary-container text-primary-container hover:bg-surface-container-low font-label-md text-label-md transition-colors inline-flex items-center gap-1"
+                                data-view-target="pricing" href="#pricing">Contact Us</a>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-space-sm">
+                        <a aria-label="LinkedIn"
+                            class="w-9 h-9 rounded-full bg-secondary-fixed/30 hover:bg-primary-container hover:text-white text-on-surface-variant flex items-center justify-center transition-all duration-200"
+                            href="https://linkedin.com" rel="noopener" target="_blank">
+                            <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24">
+                                <path
+                                    d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.46 8.76c-.97 0-1.75-.79-1.75-1.76s.78-1.76 1.75-1.76c.97 0 1.76.79 1.76 1.76s-.79 1.76-1.76 1.76m1.4 10.74v-8.37H5.06v8.37h2.8z">
+                                </path>
+                            </svg>
+                        </a>
+                        <a aria-label="Reddit"
+                            class="w-9 h-9 rounded-full bg-secondary-fixed/30 hover:bg-primary-container hover:text-white text-on-surface-variant flex items-center justify-center transition-all duration-200"
+                            href="https://reddit.com" rel="noopener" target="_blank">
+                            <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24">
+                                <path
+                                    d="M12 2A10 10 0 0 0 2 12a10 10 0 0 0 10 10 10 10 0 0 0 10-10A10 10 0 0 0 12 2zm5.01 4.75c.67 0 1.22.55 1.22 1.22a1.22 1.22 0 0 1-1.92 1c-.04.28-.15.82-.41 1.44a4.9 4.9 0 0 1-1.32-.4c-.16-.92-.6-2.61-1.74-2.82l-2.07-.43-.72 3.37c.75.14 1.48.37 2.15.7.53-.47 1.22-.76 1.99-.76.78 0 1.5.31 2.03.8.31-.18.66-.28 1.04-.28a2.1 2.1 0 0 1 2.1 2.1c0 .76-.41 1.42-1.02 1.78.02.19.03.38.03.58 0 2.97-3.46 5.37-7.72 5.37s-7.72-2.4-7.72-5.37c0-.2.01-.39.03-.58A2.08 2.08 0 0 1 4.5 13.1a2.1 2.1 0 0 1 2.1-2.1c.38 0 .73.1 1.04.28.53-.49 1.25-.8 2.03-.8.77 0 1.46.29 1.99.76.67-.33 1.4-.56 2.15-.7l.82-3.83 2.7.57a1.22 1.22 0 0 1 1.68-.66zm-7.9 7.37c-.63 0-1.15.52-1.15 1.15 0 .64.52 1.16 1.15 1.16.64 0 1.16-.52 1.16-1.16 0-.63-.52-1.15-1.16-1.15zm5.78 0c-.63 0-1.15.52-1.15 1.15 0 .64.52 1.16 1.15 1.16.64 0 1.16-.52 1.16-1.16 0-.63-.52-1.15-1.16-1.15zm-4.7 3.65c.67.43 1.55.43 2.22 0 .15-.1.35-.06.45.09.1.15.06.35-.09.45-.96.62-2.19.62-3.15 0a.32.32 0 0 1-.09-.45.32.32 0 0 1 .45-.09z">
+                                </path>
+                            </svg>
+                        </a>
+                        <a aria-label="Instagram"
+                            class="w-9 h-9 rounded-full bg-secondary-fixed/30 hover:bg-primary-container hover:text-white text-on-surface-variant flex items-center justify-center transition-all duration-200"
+                            href="https://instagram.com" rel="noopener" target="_blank">
+                            <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24">
+                                <path
+                                    d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z">
+                                </path>
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+                <div>
+                    <h3
+                        class="font-label-md text-label-md text-on-surface uppercase mb-space-md tracking-wider font-semibold">
+                        Product</h3>
+                    <ul class="space-y-space-sm">
+                        <li><a class="font-body-sm text-body-sm text-on-surface-variant hover:text-primary transition-colors"
+                                data-view-target="home" href="#home">Overview</a></li>
+                        <li><a class="font-body-sm text-body-sm text-on-surface-variant hover:text-primary transition-colors"
+                                data-view-target="home" href="#how-it-works">How It Works</a></li>
+                        <li><a class="font-body-sm text-body-sm text-on-surface-variant hover:text-primary transition-colors"
+                                href="#how-it-works"
+                                onclick="if(window.Gnvia){event.preventDefault();window.Gnvia.open();}">Interactive
+                                Demo</a></li>
+                        <li><a class="font-body-sm text-body-sm text-on-surface-variant hover:text-primary transition-colors"
+                                data-view-target="pricing" href="#pricing">Pricing</a></li>
+                        <li><a class="font-body-sm text-body-sm text-on-surface-variant hover:text-primary transition-colors"
+                                data-view-target="home" href="#how-it-works">Integrations</a></li>
+                        <li><a class="font-body-sm text-body-sm text-on-surface-variant hover:text-primary transition-colors"
+                                data-view-target="pricing" href="#pricing">Changelog</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3
+                        class="font-label-md text-label-md text-on-surface uppercase mb-space-md tracking-wider font-semibold">
+                        Company</h3>
+                    <ul class="space-y-space-sm">
+                        <li><a class="font-body-sm text-body-sm text-on-surface-variant hover:text-primary transition-colors"
+                                data-view-target="home" href="#how-it-works">About Us</a></li>
+                        <li><a class="font-body-sm text-body-sm text-on-surface-variant hover:text-primary transition-colors"
+                                href="#">Careers</a></li>
+                        <li><a class="font-body-sm text-body-sm text-on-surface-variant hover:text-primary transition-colors"
+                                data-view-target="pricing" href="#pricing">Contact Us</a></li>
+                        <li><a class="font-body-sm text-body-sm text-on-surface-variant hover:text-primary transition-colors"
+                                href="#">Blog</a></li>
+                        <li><a class="font-body-sm text-body-sm text-on-surface-variant hover:text-primary transition-colors"
+                                href="#">Press Kit</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3
+                        class="font-label-md text-label-md text-on-surface uppercase mb-space-md tracking-wider font-semibold">
+                        Resources</h3>
+                    <ul class="space-y-space-sm">
+                        <li><a class="font-body-sm text-body-sm text-on-surface-variant hover:text-primary transition-colors"
+                                href="#">Documentation</a></li>
+                        <li><a class="font-body-sm text-body-sm text-on-surface-variant hover:text-primary transition-colors"
+                                href="#">API Reference</a></li>
+                        <li><a class="font-body-sm text-body-sm text-on-surface-variant hover:text-primary transition-colors"
+                                href="#">System Status</a></li>
+                        <li><a class="font-body-sm text-body-sm text-on-surface-variant hover:text-primary transition-colors"
+                                href="#">Community Discord</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3
+                        class="font-label-md text-label-md text-on-surface uppercase mb-space-md tracking-wider font-semibold">
+                        Legal</h3>
+                    <ul class="space-y-space-sm">
+                        <li><a class="font-body-sm text-body-sm text-on-surface-variant hover:text-primary transition-colors"
+                                href="#">Privacy Policy</a></li>
+                        <li><a class="font-body-sm text-body-sm text-on-surface-variant hover:text-primary transition-colors"
+                                href="#">Terms of Service</a></li>
+                        <li><a class="font-body-sm text-body-sm text-on-surface-variant hover:text-primary transition-colors"
+                                href="#">Security Whitepaper</a></li>
+                        <li><a class="font-body-sm text-body-sm text-on-surface-variant hover:text-primary transition-colors"
+                                href="#">Cookie Settings</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="pt-space-lg flex flex-col md:flex-row items-center justify-between gap-space-md">
+                <div class="flex items-center gap-space-sm">
+                    <span class="font-body-sm text-body-sm text-on-surface-variant">© 2026 gnvia Inc. All rights
+                        reserved.</span>
+                    <span class="text-outline-variant/60">•</span>
+                    <span class="font-body-sm text-body-sm text-on-surface-variant">Crafted with ambient
+                        precision.</span>
+                </div>
+                <div class="flex items-center gap-space-sm">
+                    <div
+                        class="inline-flex items-center gap-1.5 px-space-sm py-1 rounded-full bg-secondary-fixed/30 text-primary-container font-label-sm text-label-sm">
+                        <span class="w-2 h-2 rounded-full bg-primary-container animate-pulse"></span>
+                        <span>All systems operational</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+    <script>
+        (function () {
+            const viewHome = document.getElementById('view-home');
+            const viewPricing = document.getElementById('view-pricing');
+            const navHome = document.getElementById('nav-home');
+            const navPricing = document.getElementById('nav-pricing');
+
+            function switchView(viewName, scrollTargetId) {
+                const isPricing = viewName === 'pricing';
+                if (viewHome) viewHome.classList.toggle('hidden', isPricing);
+                if (viewPricing) viewPricing.classList.toggle('hidden', !isPricing);
+
+                if (navHome) {
+                    navHome.classList.toggle('text-primary', !isPricing);
+                    navHome.classList.toggle('font-semibold', !isPricing);
+                    navHome.classList.toggle('text-on-surface-variant', isPricing);
+                }
+                if (navPricing) {
+                    navPricing.classList.toggle('text-primary', isPricing);
+                    navPricing.classList.toggle('font-semibold', isPricing);
+                    navPricing.classList.toggle('text-on-surface-variant', !isPricing);
+                }
+
+                document.title = isPricing
+                    ? 'Pricing — gnvia AI Website Co-Pilot'
+                    : 'gnvia — Standalone Trilingual AI Website Co-Pilot';
+
+                if (scrollTargetId) {
+                    const el = document.getElementById(scrollTargetId);
+                    if (el) {
+                        el.scrollIntoView({ behavior: 'smooth' });
+                    }
+                } else {
+                    window.scrollTo({ top: 0, behavior: 'instant' });
+                }
+
+                if (window.Gnvia && typeof window.Gnvia.scan === 'function') {
+                    setTimeout(() => window.Gnvia.scan(), 50);
+                }
+            }
+
+            document.addEventListener('click', (e) => {
+                const link = e.target.closest('[data-view-target]');
+                if (!link) return;
+                const targetView = link.getAttribute('data-view-target');
+                const href = link.getAttribute('href') || '';
+                const scrollId = href === '#how-it-works' ? 'how-it-works' : null;
+                e.preventDefault();
+                const targetHash = scrollId ? '#how-it-works' : '#' + targetView;
+                if (window.location.hash !== targetHash) {
+                    history.pushState(null, '', targetHash);
+                }
+                switchView(targetView, scrollId);
+            });
+
+            function syncFromHash() {
+                const hash = window.location.hash;
+                if (hash === '#pricing') {
+                    switchView('pricing');
+                } else if (hash === '#how-it-works') {
+                    switchView('home', 'how-it-works');
+                } else {
+                    switchView('home');
+                }
+            }
+
+            window.addEventListener('hashchange', syncFromHash);
+            syncFromHash();
+        })();
+    </script>
+
+    <!-- gnvia Standalone Co-Pilot Embed -->
+    <script src="./dist/gnvia.js"></script>
+</body>
+
+</html>
